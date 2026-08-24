@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PazarYeri Analytics</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-logo" title="PazarYeri Analytics Pro">
+          <svg width="22" height="22" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="128" height="128" rx="28" fill="url(#hdr-pa-grad)"/>
+            <rect x="32" y="30" width="18" height="68" rx="5" fill="#FFFFFF"/>
+            <path d="M 45 30 L 72 30 C 86 30 94 38 94 51 C 94 64 86 72 72 72 L 45 72 Z" fill="#FFFFFF"/>
+            <path d="M 50 44 L 70 44 C 77 44 80 47 80 51 C 80 55 77 58 70 58 L 50 58 Z" fill="url(#hdr-pa-grad)"/>
+            <circle cx="84" cy="84" r="11" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+            <defs>
+              <linearGradient id="hdr-pa-grad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1 class="brand-title">PazarYeri <span class="brand-accent">Analytics</span></h1>
+          <span class="brand-subtitle">E-Ticaret İstihbarat &amp; Finans Motoru</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-toggle-theme" class="btn-icon theme-btn" title="Koyu / Açık Tema Değiştir">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <span id="badge-pro" class="badge badge-standard">Standart (3/3)</span>
+      </div>
+    </header>
+
+    <!-- Context Status Bar -->
+    <div id="page-status-bar" class="status-bar">
+      <span class="status-dot"></span>
+      <span id="page-status-text" class="status-text">Pazar yeri sayfası taranıyor...</span>
+      <button id="btn-refresh-page" class="btn-icon" title="Sayfayı Yeniden Tara (Alt+Shift+P)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+      </button>
+    </div>
+
+    <!-- Main Segmented Category Bar -->
+    <div class="segmented-control">
+      <button class="segment-btn active" data-category="cat-intel">📊 İstihbarat</button>
+      <button class="segment-btn" data-category="cat-finance">💰 Finans</button>
+      <button class="segment-btn" data-category="cat-ops">🎯 Operasyon</button>
+      <button class="segment-btn" data-category="cat-mgmt">⚙️ Yönetim</button>
+    </div>
+
+    <!-- Sub Navigation Tabs Bar -->
+    <nav class="sub-nav-tabs">
+      <!-- İstihbarat Grubu -->
+      <div class="nav-group active" id="group-cat-intel">
+        <button class="nav-tab active" data-tab="tab-reviews">Geri Bildirim</button>
+        <button class="nav-tab" data-tab="tab-batch">Toplu Kıyas</button>
+        <button class="nav-tab" data-tab="tab-competitors">Rakip & BuyBox</button>
+      </div>
+
+      <!-- Finans Grubu -->
+      <div class="nav-group" id="group-cat-finance">
+        <button class="nav-tab" data-tab="tab-profit">Kâr & Komisyon</button>
+        <button class="nav-tab" data-tab="tab-export">E-İhracat & Kur</button>
+      </div>
+
+      <!-- Operasyon Grubu -->
+      <div class="nav-group" id="group-cat-ops">
+        <button class="nav-tab" data-tab="tab-watchlist">Fiyat İzleme</button>
+        <button class="nav-tab" data-tab="tab-qna">Soru-Cevap</button>
+        <button class="nav-tab" data-tab="tab-seo">İlan SEO</button>
+      </div>
+
+      <!-- Yönetim Grubu -->
+      <div class="nav-group" id="group-cat-mgmt">
+        <button class="nav-tab" data-tab="tab-history">Geçmiş Raporlar</button>
+        <button class="nav-tab" data-tab="tab-settings">Ayarlar & Lisans</button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="content-area">
+      <!-- TAB 1: GERİ BİLDİRİM & PAZAR ANALİZİ -->
+      <section id="tab-reviews" class="tab-content active">
+        <!-- Product Reference Card -->
+        <div id="product-card" class="product-card">
+          <div class="product-info-compact">
+            <div class="product-header-line">
+              <span id="prod-platform" class="platform-tag">Pazar Yeri</span>
+              <span id="prod-price" class="meta-item price">-- TL</span>
+              <button id="btn-toggle-watchlist" class="btn-watchlist" title="İzleme Listesine Ekle">⭐ İzle</button>
+            </div>
+            <h3 id="prod-title" class="product-title">Ürün bilgisi yükleniyor...</h3>
+            <div class="product-meta">
+              <span id="prod-rating" class="meta-item rating">Puan: --</span>
+              <span id="prod-reviews" class="meta-item reviews">Değerlendirme: --</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Panel -->
+        <div class="action-card">
+          <button id="btn-start-review-analysis" class="btn btn-primary btn-block">
+            <span class="btn-text">İstihbarat Raporunu Oluştur</span>
+          </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="analysis-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p id="loading-step-text" class="loading-text">Veriler analiz ediliyor...</p>
+          <span class="loading-subtext">Pazar ve müşteri parametreleri işleniyor</span>
+        </div>
+
+        <!-- Error Container -->
+        <div id="analysis-error" class="error-box hidden">
+          <p id="analysis-error-text" class="error-text">Bir hata oluştu.</p>
+        </div>
+
+        <!-- Intelligence Report Results -->
+        <div id="analysis-results" class="results-container hidden">
+          <div class="score-card">
+            <div class="score-grid">
+              <div class="score-metric-box">
+                <span class="metric-label">Memnuniyet Endeksi</span>
+                <div class="metric-value-row">
+                  <span id="res-score" class="metric-number">85</span>
+                  <span class="metric-total">/100</span>
+                </div>
+              </div>
+              <div class="score-sentiment-box">
+                <span class="metric-label">Müşteri Algısı</span>
+                <span id="res-sentiment-badge" class="sentiment-badge badge-positive">Pozitif</span>
+              </div>
+            </div>
+            <div class="summary-wrapper">
+              <span class="summary-label">Yönetici Özeti:</span>
+              <p id="res-summary" class="executive-summary"></p>
+            </div>
+          </div>
+
+          <!-- Action Toolbar -->
+          <div class="results-toolbar">
+            <button id="btn-export-html" class="btn btn-sm btn-dark" title="Yazdırılabilir PDF/HTML Raporu Oluştur">
+              <span>🖨️ PDF / Rapor</span>
+            </button>
+            <button id="btn-export-csv" class="btn btn-sm btn-outline" title="Excel Uyumlu CSV">
+              <span>📊 Excel / CSV</span>
+            </button>
+            <button id="btn-export-json" class="btn btn-sm btn-outline" title="Yapılandırılmış JSON">
+              <span>📋 JSON</span>
+            </button>
+            <button id="btn-copy-markdown" class="btn btn-sm btn-outline" title="Panoya Kopyala">
+              <span>📝 Kopyala</span>
+            </button>
+          </div>
+
+          <!-- Defect Breakdown -->
+          <div id="res-defect-section" class="analysis-section">
+            <h4 class="section-title text-warning">Kronik Kusur & İade Riski Dağılımı</h4>
+            <div id="res-defect-bars" class="defect-bars-container"></div>
+          </div>
+
+          <!-- Keyword Heatmap / Word Cloud -->
+          <div id="res-heatmap-section" class="analysis-section">
+            <h4 class="section-title text-primary">Duygu & Anahtar Kelime Haritası</h4>
+            <div class="heatmap-container">
+              <div class="heatmap-col">
+                <span class="heatmap-col-title text-success">Öne Çıkan Memnuniyetler:</span>
+                <div id="res-positive-keywords" class="keyword-tags-cloud"></div>
+              </div>
+              <div class="heatmap-col">
+                <span class="heatmap-col-title text-danger">Kritik Şikayet Noktaları:</span>
+                <div id="res-negative-keywords" class="keyword-tags-cloud"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pros: Doğrulanmış Güçlü Yönler -->
+          <div class="analysis-section">
+            <h4 class="section-title text-success">Doğrulanmış Avantajlar & Güçlü Yönler</h4>
+            <div id="res-pros-list" class="insights-list"></div>
+          </div>
+
+          <!-- Cons: Kritik Kusurlar & Riskler -->
+          <div class="analysis-section">
+            <h4 class="section-title text-danger">Operasyonel Riskler & Müşteri Şikayetleri</h4>
+            <div id="res-cons-list" class="insights-list"></div>
+          </div>
+
+          <!-- Return Risks: İade Sebepleri -->
+          <div class="analysis-section">
+            <h4 class="section-title text-warning">Birincil İade ve İptal Faktörleri</h4>
+            <ul id="res-return-risks" class="risks-list"></ul>
+          </div>
+
+          <!-- Action Plan: Yönetim Aksiyon Planı -->
+          <div class="analysis-section">
+            <h4 class="section-title text-primary">Satıcı Yönetim ve İyileştirme Planı</h4>
+            <div id="res-action-plan" class="action-plan-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KOMİSYON & NET KÂR HESAPLAYICI -->
+      <section id="tab-profit" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">Pazar Yeri Komisyon & Kâr Marjı Simülatörü</h3>
+          <p class="card-desc">Komisyon, kargo, KDV ve paketleme maliyetlerini hesaplayarak net kârınızı ve başabaş satış fiyatınızı bulun.</p>
+          
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="calc-selling-price">Satış Fiyatı (TL):</label>
+              <input type="number" id="calc-selling-price" class="form-input" placeholder="1749">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-cost-price">Alış / Ürün Maliyeti (TL):</label>
+              <input type="number" id="calc-cost-price" class="form-input" placeholder="1100">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="calc-category-select">Kategori Komisyonu (%):</label>
+              <select id="calc-category-select" class="form-select">
+                <option value="12">Elektronik & Bilgisayar (%12)</option>
+                <option value="18" selected>Ev & Yaşam / Mobilya (%18)</option>
+                <option value="21">Moda & Giyim (%21)</option>
+                <option value="18">Kozmetik & Kişisel Bakım (%18)</option>
+                <option value="16">Anne & Bebek / Oyuncak (%16)</option>
+                <option value="17">Spor & Outdoor (%17)</option>
+                <option value="18">Oto & Motosiklet Aksesuar (%18)</option>
+                <option value="15">Kitap, Hobi & Kırtasiye (%15)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-shipping-cost">Kargo Barem Maliyeti (TL):</label>
+              <input type="number" id="calc-shipping-cost" class="form-input" value="45">
+            </div>
+          </div>
+
+          <button id="btn-calculate-profit" class="btn btn-primary btn-block">
+            <span>Finansal Simülasyonu Çalıştır</span>
+          </button>
+        </div>
+
+        <div id="profit-results" class="results-container">
+          <div class="score-card">
+            <div class="score-grid">
+              <div class="score-metric-box">
+                <span class="metric-label">Net Kâr (TL)</span>
+                <div class="metric-value-row">
+                  <span id="res-net-profit" class="metric-number text-success">--</span>
+                  <span class="metric-total">TL</span>
+                </div>
+              </div>
+              <div class="score-sentiment-box">
+                <span class="metric-label">Net Kâr Marjı</span>
+                <span id="res-profit-margin" class="sentiment-badge badge-positive">% --</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title">Gider & Maliyet Dağılımı</h4>
+            <div class="profit-cost-breakdown">
+              <div class="profit-cost-row">
+                <span>Pazar Yeri Komisyonu:</span>
+                <strong id="res-comm-amount">-- TL</strong>
+              </div>
+              <div class="profit-cost-row">
+                <span>Kargo & Paketleme:</span>
+                <strong id="res-shipping-amount">-- TL</strong>
+              </div>
+              <div class="profit-cost-row">
+                <span>Tahmini KDV / Vergi Yükü:</span>
+                <strong id="res-vat-amount">-- TL</strong>
+              </div>
+              <div class="profit-cost-row" style="border-top: 1px solid var(--border); font-weight:700;">
+                <span>Toplam Giderler:</span>
+                <strong id="res-total-expenses">-- TL</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-primary">Stratejik Taban Fiyatlar</h4>
+            <div class="info-callout" style="background:var(--callout-bg); border-left-color:var(--primary); color:var(--text-main);">
+              <div>⚡ <strong>Başabaş (Zarar Etmeme) Taban Fiyat:</strong> <span id="res-breakeven-price" style="font-weight:800; font-size:13.5px; color:var(--primary);">-- TL</span></div>
+              <div style="margin-top:4px;">🎯 <strong>%20 Kâr Hedefli Fiyat:</strong> <span id="res-target-price" style="font-weight:700;">-- TL</span></div>
+            </div>
+          </div>
+
+          <div class="analysis-section" style="border-top: 2px solid var(--border); padding-top: 12px; margin-top: 14px;">
+            <h4 class="section-title" style="color:var(--primary);">🎯 Sponsorlu Reklam (PPC) & ACoS / ROAS Simülatörü</h4>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="calc-target-acos">Hedef ACoS (%):</label>
+                <input type="number" id="calc-target-acos" class="form-input" value="15" min="1" max="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-cpc">TBM / CPC (TL):</label>
+                <input type="number" id="calc-cpc" class="form-input" placeholder="Örn: 2.5" step="0.1">
+              </div>
+            </div>
+            <button id="btn-calculate-ppc" class="btn btn-sm btn-outline btn-block" style="margin-top: 6px;">
+              <span>Reklam Kârlılığını Hesapla</span>
+            </button>
+
+            <div id="ppc-results-box" class="info-callout" style="margin-top: 10px; background: var(--bg-subtle); display:none;">
+              <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                <span>Reklam Sonrası Net Kâr:</span>
+                <strong id="res-ppc-profit" style="color:var(--success);">-- TL</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                <span>Reklam Sonrası Marj:</span>
+                <strong id="res-ppc-margin">-- %</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                <span>Başabaş Maks. ACoS:</span>
+                <strong id="res-ppc-breakeven-acos" style="color:var(--primary);">-- %</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between;">
+                <span>Tahmini ROAS Getirisi:</span>
+                <strong id="res-ppc-roas">-- x</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TOPLU KARŞILAŞTIRMA & KATEGORİ ANALİZİ -->
+      <section id="tab-batch" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">Kategori & Toplu Ürün Karşılaştırma</h3>
+          <p class="card-desc">Arama veya kategori listeleme sayfasındaki ilk 10 ürünü tarayın ve pazar matrisi oluşturun.</p>
+          
+          <button id="btn-start-batch-analysis" class="btn btn-primary btn-block">
+            <span>Kategori Ürünlerini Tara & Karşılaştır</span>
+          </button>
+        </div>
+
+        <div id="batch-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p id="batch-loading-text" class="loading-text">Kategori ürünleri ve pazar dinamikleri taranıyor...</p>
+        </div>
+
+        <div id="batch-error" class="error-box hidden">
+          <p id="batch-error-text" class="error-text">Bir hata oluştu.</p>
+        </div>
+
+        <div id="batch-results" class="results-container hidden">
+          <div class="score-card">
+            <div class="score-grid">
+              <div class="score-metric-box">
+                <span class="metric-label">Ortalama Fiyat</span>
+                <div class="metric-value-row">
+                  <span id="batch-avg-price" class="metric-number">--</span>
+                  <span class="metric-total">TL</span>
+                </div>
+              </div>
+              <div class="score-sentiment-box">
+                <span class="metric-label">Fiyat Aralığı</span>
+                <span id="batch-price-range" class="sentiment-badge badge-standard">-- TL - -- TL</span>
+              </div>
+            </div>
+            <div class="summary-wrapper">
+              <span class="summary-label">Kategori Pazar Özeti:</span>
+              <p id="batch-summary" class="executive-summary"></p>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-success">🏆 En Yüksek F/P & Değer Önerisi</h4>
+            <p id="batch-best-pick" class="info-callout"></p>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title">Listelenen Ürünler Karşılaştırma Matrisi</h4>
+            <div class="table-responsive">
+              <table class="data-table" id="batch-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Ürün</th>
+                    <th>Fiyat</th>
+                    <th>Puan</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-primary">Kategori Rekabet Fırsatı</h4>
+            <p id="batch-opportunity" class="info-callout"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RAKİP & FİYAT TAKİP İSTİHBARATI -->
+      <section id="tab-competitors" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">Rakip & BuyBox Fiyat İstihbaratı</h3>
+          <p class="card-desc">Pazar yerindeki diğer satıcı tekliflerini tarayın, BuyBox ve repricing stratejisi oluşturun.</p>
+          
+          <button id="btn-start-competitor-analysis" class="btn btn-primary btn-block">
+            <span>Rakip Fiyatlarını Tara & Analiz Et</span>
+          </button>
+        </div>
+
+        <div id="comp-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p id="comp-loading-text" class="loading-text">Rakip mağazalar ve BuyBox teklifleri taranıyor...</p>
+        </div>
+
+        <div id="comp-error" class="error-box hidden">
+          <p id="comp-error-text" class="error-text">Bir hata oluştu.</p>
+        </div>
+
+        <div id="comp-results" class="results-container hidden">
+          <div class="score-card">
+            <div class="score-grid">
+              <div class="score-metric-box">
+                <span class="metric-label">Önerilen Fiyat</span>
+                <div class="metric-value-row">
+                  <span id="comp-optimal-price" class="metric-number">--</span>
+                  <span class="metric-total">TL</span>
+                </div>
+              </div>
+              <div class="score-sentiment-box">
+                <span class="metric-label">BuyBox Durumu</span>
+                <span id="comp-buybox-status" class="sentiment-badge badge-positive">Kazanılıyor</span>
+              </div>
+            </div>
+            <div class="summary-wrapper">
+              <span class="summary-label">Fiyat & Marj Özeti:</span>
+              <p id="comp-position-summary" class="executive-summary"></p>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title">Mağaza Teklifleri & BuyBox Sıralaması</h4>
+            <div class="table-responsive">
+              <table class="data-table" id="comp-offers-table">
+                <thead>
+                  <tr>
+                    <th>Satıcı</th>
+                    <th>Fiyat</th>
+                    <th>BuyBox</th>
+                    <th>Lojistik</th>
+                  </tr>
+                </thead>
+                <tbody id="comp-offers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-primary">Rekabet ve Repricing Tavsiyeleri</h4>
+            <div id="comp-strategies-list" class="insights-list"></div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-warning">Öncelikli Aksiyonlar</h4>
+            <ul id="comp-action-steps" class="risks-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: İZLEME LİSTESİ & FİYAT TAKİPÇİSİ (WATCHLIST) -->
+      <section id="tab-watchlist" class="tab-content">
+        <div class="card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Ürün İzleme & Fiyat Takipçisi</h3>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-refresh-watchlist-prices" class="btn btn-xs btn-outline">🔄 Fiyatları Yenile</button>
+              <button id="btn-clear-watchlist" class="btn btn-xs btn-outline">Tümünü Temizle</button>
+            </div>
+          </div>
+          <p class="card-desc">İzlemeye aldığınız ürünlerin fiyat değişimlerini ve BuyBox trendlerini takip edin.</p>
+        </div>
+
+        <div id="watchlist-container" class="history-list-container">
+          <p class="empty-state-text">Henüz izlemeye alınmış ürün bulunmuyor. Ürün sekmesinden "⭐ İzle" butonuna tıklayarak ekleyebilirsiniz.</p>
+        </div>
+      </section>
+
+      <!-- TAB 6: E-İHRACAT & ÇOKLU PARA BİRİMİ -->
+      <section id="tab-export" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">Çoklu Kur & E-İhracat İstihbaratı</h3>
+          <p class="card-desc">Ürünün yurt dışı pazarlara (Amazon AB, Trendyol Körfez vb.) ihraç edilme potansiyelini ve döviz kurlarını analiz edin.</p>
+
+          <div class="currency-converter-box">
+            <div class="currency-row">
+              <span class="currency-label">🇺🇸 USD Fiyatı:</span>
+              <strong id="curr-usd-price" class="currency-value">$ --</strong>
+            </div>
+            <div class="currency-row">
+              <span class="currency-label">🇪🇺 EUR Fiyatı:</span>
+              <strong id="curr-eur-price" class="currency-value">€ --</strong>
+            </div>
+            <div class="currency-row">
+              <span class="currency-label">🇦🇪 AED Fiyatı (Körfez):</span>
+              <strong id="curr-aed-price" class="currency-value">AED --</strong>
+            </div>
+          </div>
+
+          <button id="btn-generate-export" class="btn btn-primary btn-block mt-2">
+            <span>E-İhracat Uygunluk Raporu Oluştur</span>
+          </button>
+        </div>
+
+        <div id="export-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p class="loading-text">Uluslararası pazar talebi ve ihracat parametreleri inceleniyor...</p>
+        </div>
+
+        <div id="export-results" class="results-container hidden">
+          <div class="score-card">
+            <div class="score-grid">
+              <div class="score-metric-box">
+                <span class="metric-label">İhracat Skoru</span>
+                <div class="metric-value-row">
+                  <span id="export-score" class="metric-number text-success">--</span>
+                  <span class="metric-total">/100</span>
+                </div>
+              </div>
+              <div class="score-sentiment-box">
+                <span class="metric-label">Küresel Talep</span>
+                <span class="sentiment-badge badge-positive">İhracata Uygun</span>
+              </div>
+            </div>
+            <div class="summary-wrapper">
+              <span class="summary-label">Uluslararası Potansiyel Özeti:</span>
+              <p id="export-summary" class="executive-summary"></p>
+            </div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-success">Hedef Pazarlar & Stratejik Döviz Fiyatları</h4>
+            <div id="export-markets-list" class="insights-list"></div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-primary">Lojistik & Ambalajlama Tavsiyeleri</h4>
+            <p id="export-logistics" class="info-callout"></p>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title text-warning">Gerekli Standartlar & Mevzuat</h4>
+            <ul id="export-regulatory-list" class="risks-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: MÜŞTERİ İLETİŞİM ASİSTANI -->
+      <section id="tab-qna" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">Müşteri İletişim Temsilcisi</h3>
+          <p class="card-desc">Gelen müşteri soruları için kurumsal standartlarda mağaza yanıtları üretin.</p>
+          
+          <div class="form-group">
+            <label class="form-label">⚡ Hızlı Soru Şablonları:</label>
+            <div class="qna-chips-row">
+              <button class="qna-chip" data-question="Ürün ne zaman kargoya verilir ve hangi kargo firmasıyla gönderim yapıyorsunuz?">📦 Kargo Süresi</button>
+              <button class="qna-chip" data-question="Ürün orijinal mi, resmi distribütör garantili ve adımıza faturalı olarak mı gönderiliyor?">🛡️ Orijinallik & Garanti</button>
+              <button class="qna-chip" data-question="Ürünün kalıbı tam mı, kendi bedenimi/numaramı mı almalıyım yoksa bir beden büyük mü tercih etmeliyim?">📐 Beden / Kalıp Uyumu</button>
+              <button class="qna-chip" data-question="Siparişim için hediye paketi ve özel not ekleme imkanı bulunuyor mu?">🎁 Hediye Paketi</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="qna-question-input">Gelen Müşteri Sorusu:</label>
+            <textarea id="qna-question-input" class="form-textarea" rows="3" placeholder="Müşterinin ilettiği soruyu giriniz veya yukarıdaki hızlı şablonlardan seçiniz..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="qna-product-context">Ürün Bağlamı & Notlar:</label>
+            <input type="text" id="qna-product-context" class="form-input" placeholder="Referans ürün bilgisi...">
+          </div>
+
+          <button id="btn-generate-qna" class="btn btn-primary btn-block">
+            <span>Kurumsal Yanıt Seçenekleri Oluştur</span>
+          </button>
+        </div>
+
+        <div id="qna-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p class="loading-text">Kurumsal yanıt seçenekleri modelleniyor...</p>
+        </div>
+
+        <div id="qna-results" class="qna-results-container hidden">
+          <h4 class="results-heading">Hazırlanan Kurumsal Yanıtlar:</h4>
+          <div id="qna-answers-list" class="answers-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: İLAN & SIRALAMA OPTİMİZASYONU -->
+      <section id="tab-seo" class="tab-content">
+        <div class="card">
+          <h3 class="card-title">İlan İndeksleme ve Dönüşüm Optimizasyonu</h3>
+          <p class="card-desc">Pazar yeri arama algoritmaları için optimize edilmiş başlık ve maddeleme stratejisi.</p>
+
+          <button id="btn-generate-seo" class="btn btn-primary btn-block">
+            <span>İlan Stratejisi Oluştur</span>
+          </button>
+        </div>
+
+        <div id="seo-loading" class="loading-container hidden">
+          <div class="spinner"></div>
+          <p class="loading-text">Arama dizini ve anahtar kelimeler modelleniyor...</p>
+        </div>
+
+        <div id="seo-results" class="seo-results-container hidden">
+          <div class="analysis-section">
+            <h4 class="section-title">Arama Hacmi Optimize Başlık Önerileri</h4>
+            <div id="seo-titles-list" class="seo-titles-list"></div>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title">Yapılandırılmış İlan Açıklama Maddeleri</h4>
+            <div id="seo-bullets-list" class="seo-bullets-box"></div>
+            <button id="btn-copy-bullets" class="btn btn-sm btn-outline mt-2">Açıklamayı Kopyala</button>
+          </div>
+
+          <div class="analysis-section">
+            <h4 class="section-title">İndekslenebilir Arama Etiketleri</h4>
+            <div id="seo-tags-list" class="seo-tags-cloud"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 9: GEÇMİŞ RAPORLAR (ARCHIVE) -->
+      <section id="tab-history" class="tab-content">
+        <div class="card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Analiz Geçmişi & Arşiv</h3>
+            <button id="btn-clear-history" class="btn btn-xs btn-outline">Tümünü Temizle</button>
+          </div>
+          <p class="card-desc">Daha önce analiz ettiğiniz ürün raporlarına kota harcamadan anında erişin.</p>
+          
+          <div class="form-group" style="margin-bottom:0;">
+            <input type="text" id="history-search-input" class="form-input" placeholder="🔍 Kayıtlı raporlarda ara (başlık, marka, platform)...">
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list-container">
+          <p class="empty-state-text">Henüz kaydedilmiş analiz bulunmuyor.</p>
+        </div>
+      </section>
+
+      <!-- TAB 10: AYARLAR & LİSANS -->
+      <section id="tab-settings" class="tab-content">
+        <div class="card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Google Gemini API Entegrasyonu (BYOK)</h3>
+            <span class="badge badge-success">Doğrudan İstemci Bağlantısı</span>
+          </div>
+          <p class="card-desc">Kurumsal API anahtarınızı girerek doğrudan Google Altyapısına bağlanın.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="setting-api-key">API Anahtarı:</label>
+            <div class="input-with-action">
+              <input type="password" id="setting-api-key" class="form-input" placeholder="AIzaSy...">
+              <button id="btn-toggle-key-visibility" class="btn-icon" title="Göster / Gizle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="helper-link">
+              Google AI Studio Konsolu (Ücretsiz API Anahtarı)
+            </a>
+          </div>
+
+          <div class="form-actions-inline">
+            <button id="btn-save-api-key" class="btn btn-primary">Kaydet & Doğrula</button>
+            <button id="btn-test-api-key" class="btn btn-outline">Bağlantıyı Test Et</button>
+          </div>
+
+          <div id="api-key-status" class="status-message hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Kurumsal Lisans Durumu</h3>
+            <span id="license-status-badge" class="badge badge-standard">Standart Plan</span>
+          </div>
+          <p class="card-desc">Sınırsız operasyonel analiz ve çoklu dışa aktarma için kurumsal lisansınızı girin.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="setting-license-key">Lisans Anahtarı:</label>
+            <input type="text" id="setting-license-key" class="form-input" placeholder="PAZAR-XXXX-XXXX-PRO">
+          </div>
+
+          <button id="btn-activate-license" class="btn btn-dark btn-block">
+            <span>Lisansı Doğrula ve Etkinleştir</span>
+          </button>
+
+          <div id="license-status-msg" class="status-message hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">İşlem Motoru Konfigürasyonu</h3>
+          <div class="form-group">
+            <label class="form-label" for="setting-model-select">Aktif Analiz Modeli:</label>
+            <select id="setting-model-select" class="form-select">
+              <option value="gemini-3.6-flash">Gemini 3.6 Flash (Kurumsal Standart - Yüksek Hız & Doğruluk)</option>
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Dengeli Operasyon)</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash (Temel Motor)</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro (Geniş Bağlam Analizi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h3 class="card-title">Veri Yedekleme & Geri Yükleme</h3>
+            <span class="badge badge-standard">JSON Arşiv</span>
+          </div>
+          <p class="card-desc">Geçmiş analizlerinizi ve izleme listenizi güvenle bilgisayarınıza indirin veya geri yükleyin.</p>
+
+          <div class="form-actions-inline">
+            <button id="btn-export-backup" class="btn btn-outline" style="flex:1;">
+              <span>💾 Yedeği İndir (JSON)</span>
+            </button>
+            <button id="btn-import-backup" class="btn btn-outline" style="flex:1;">
+              <span>📥 Yedekten Yükle</span>
+            </button>
+            <input type="file" id="input-backup-file" accept=".json" style="display:none;">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bildirim Çubuğu -->
+    <div id="toast" class="toast hidden">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "pazaryeri-analytics",
+  "version": "1.0.0",
+  "description": "Trendyol, Hepsiburada, Amazon.com.tr ve N11 Satıcı İstihbaratı ve Operasyon Paneli",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/**/*.test.js",
+    "pack": "node scripts/pack.js"
+  },
+  "author": "PazarYeri Analytics",
+  "license": "ISC"
+}

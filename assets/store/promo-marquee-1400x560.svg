@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560">
+  <defs>
+    <linearGradient id="mb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="mb-pa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="mb-em" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="560" fill="url(#mb-bg)"/>
+
+  <!-- Arka Plan Mesh Efektleri -->
+  <circle cx="1200" cy="100" r="300" fill="#2563EB" opacity="0.15" filter="blur(60px)"/>
+  <circle cx="700" cy="450" r="220" fill="#06B6D4" opacity="0.12" filter="blur(50px)"/>
+
+  <!-- Sol Taraf: Marka & Başlıklar -->
+  <g transform="translate(80, 70)">
+    <!-- Header Logo & Tag -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="70" height="70" rx="18" fill="url(#mb-pa)"/>
+      <rect x="16" y="14" width="11" height="42" rx="3" fill="#FFFFFF"/>
+      <path d="M 24 14 L 43 14 C 52 14 56 18 56 27 C 56 36 52 40 43 40 L 24 40 Z" fill="#FFFFFF"/>
+      <circle cx="50" cy="50" r="7" fill="url(#mb-em)" stroke="#FFF" stroke-width="2"/>
+
+      <text x="88" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">PazarYeri <tspan fill="#38BDF8">Analytics</tspan></text>
+      <text x="90" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#94A3B8" letter-spacing="1">E-TİCARET SATICI İSTİHBARATI &amp; OPERASYON MERKEZİ</text>
+    </g>
+
+    <!-- Ana Slogan -->
+    <text x="0" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+      E-Ticarette Veriye Dayalı Güç.
+    </text>
+    <text x="0" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#94A3B8">
+      Yapay Zekâ Destekli Müşteri Kusur Analitiği, Net Kâr &amp; PPC Simülatörü ve BuyBox Radarı
+    </text>
+
+    <!-- Platform Destekleri -->
+    <g transform="translate(0, 240)">
+      <rect x="0" y="0" width="110" height="34" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.12)"/>
+      <text x="55" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#F97316" text-anchor="middle">Trendyol</text>
+
+      <rect x="120" y="0" width="130" height="34" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.12)"/>
+      <text x="185" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#EA580C" text-anchor="middle">Hepsiburada</text>
+
+      <rect x="260" y="0" width="140" height="34" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.12)"/>
+      <text x="330" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FBBF24" text-anchor="middle">Amazon.com.tr</text>
+
+      <rect x="410" y="0" width="80" height="34" rx="8" fill="#1E293B" stroke="rgba(255,255,255,0.12)"/>
+      <text x="450" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#EF4444" text-anchor="middle">N11</text>
+    </g>
+
+    <!-- 4 Sütunlu Vurgu Maddeleri -->
+    <g transform="translate(0, 310)">
+      <text x="0" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#38BDF8">✓ %100 Müşteri Kusur Tespiti</text>
+      <text x="0" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#34D399">✓ Komisyon &amp; Net Kâr Hesabı</text>
+      <text x="280" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#FBBF24">✓ BuyBox &amp; Sparkline Fiyat Takibi</text>
+      <text x="280" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#A78BFA">✓ Satıcı Portalları İçi AI Yanıt Asistanı</text>
+    </g>
+  </g>
+
+  <!-- Sağ Taraf: Canlı Ürün UI Mock-Up Kartı -->
+  <g transform="translate(790, 60)" filter="url(#card-shadow)">
+    <!-- Panel Çerçevesi -->
+    <rect x="0" y="0" width="530" height="440" rx="16" fill="#111827" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+    <!-- Panel Header -->
+    <rect x="0" y="0" width="530" height="52" rx="16" fill="#1F2937"/>
+    <circle cx="26" cy="26" r="6" fill="#EF4444"/>
+    <circle cx="44" cy="26" r="6" fill="#F59E0B"/>
+    <circle cx="62" cy="26" r="6" fill="#10B981"/>
+    <text x="265" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#94A3B8" text-anchor="middle">PazarYeri Analytics Pro Panel</text>
+
+    <!-- Score Kartı -->
+    <g transform="translate(24, 72)">
+      <rect x="0" y="0" width="482" height="100" rx="12" fill="#1E293B" stroke="rgba(255,255,255,0.08)"/>
+      <text x="24" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">MEMNUNİYET &amp; GÜVEN ENDEKSİ</text>
+      <text x="24" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="900" fill="#10B981">88 <tspan font-size="18" font-weight="500" fill="#64748B">/ 100</tspan></text>
+      
+      <rect x="360" y="32" width="100" height="34" rx="8" fill="#065F46"/>
+      <text x="410" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" fill="#34D399" text-anchor="middle">POZİTİF</text>
+    </g>
+
+    <!-- Kusur Dağılım Çubukları -->
+    <g transform="translate(24, 190)">
+      <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Kronik Kusur &amp; İade Sebepleri Dağılımı</text>
+
+      <text x="0" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94A3B8">📐 Kalıp / Beden: %35</text>
+      <rect x="170" y="34" width="312" height="10" rx="5" fill="#374151"/>
+      <rect x="170" y="34" width="109" height="10" rx="5" fill="#EF4444"/>
+
+      <text x="0" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94A3B8">📦 Kargo Hasarı: %18</text>
+      <rect x="170" y="62" width="312" height="10" rx="5" fill="#374151"/>
+      <rect x="170" y="62" width="56" height="10" rx="5" fill="#F59E0B"/>
+
+      <text x="0" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#94A3B8">🧵 Malzeme Kalitesi: %12</text>
+      <rect x="170" y="90" width="312" height="10" rx="5" fill="#374151"/>
+      <rect x="170" y="90" width="37" height="10" rx="5" fill="#3B82F6"/>
+    </g>
+
+    <!-- Finansal Özet Şeridi -->
+    <g transform="translate(24, 320)">
+      <rect x="0" y="0" width="482" height="90" rx="10" fill="#064E3B" stroke="#059669" stroke-width="1"/>
+      <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#6EE7B7">NET KÂR TUTARI (KOMİSYON DÜŞÜLDÜKTEN SONRA)</text>
+      <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">485.50 TL <tspan font-size="16" font-weight="600" fill="#A7F3D0">(%27.8 Marj)</tspan></text>
+      
+      <text x="320" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#D1FAE5">Başabaş Taban Fiyat:</text>
+      <text x="320" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">1,263.50 TL</text>
+    </g>
+  </g>
+</svg>

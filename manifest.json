@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "PazarYeri Analytics — E-Ticaret İstihbarat & Finans Motoru",
+  "version": "1.0.0",
+  "description": "Trendyol, Hepsiburada, Amazon.com.tr ve N11 için yapay zekâ destekli müşteri geri bildirim analitiği, komisyon/kâr simülatörü, BuyBox takibi ve satıcı asistanı.",
+  "author": "PazarYeri Analytics",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.trendyol.com/*",
+    "https://*.hepsiburada.com/*",
+    "https://*.amazon.com.tr/*",
+    "https://*.n11.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "PazarYeri Analytics Pro",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png",
+    "512": "icons/icon512.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.trendyol.com/*",
+        "https://*.hepsiburada.com/*",
+        "https://*.amazon.com.tr/*",
+        "https://*.n11.com/*"
+      ],
+      "js": [
+        "src/utils/dom-helpers.js",
+        "src/content/trendyol-scraper.js",
+        "src/content/hepsiburada-scraper.js",
+        "src/content/amazon-scraper.js",
+        "src/content/n11-scraper.js",
+        "src/content/category-scraper.js",
+        "src/content/inpage-hud.js",
+        "src/content/seller-assistant.js",
+        "src/content/content-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_side_panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+P",
+        "mac": "Alt+Shift+P"
+      },
+      "description": "PazarYeri Analytics Yan Panelini Aç / Kapat"
+    }
+  }
+}

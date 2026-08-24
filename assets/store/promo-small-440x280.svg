@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280">
+  <defs>
+    <linearGradient id="ps-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="ps-neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="ps-em" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="440" height="280" fill="url(#ps-bg)"/>
+  
+  <!-- Arka Plan Işık Efektleri -->
+  <circle cx="380" cy="40" r="140" fill="#2563EB" opacity="0.18" filter="blur(30px)"/>
+  <circle cx="60" cy="240" r="100" fill="#06B6D4" opacity="0.12" filter="blur(25px)"/>
+
+  <!-- Logo İkonu -->
+  <g transform="translate(30, 36)">
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="url(#ps-neon)"/>
+    <rect x="14" y="12" width="10" height="40" rx="3" fill="#FFFFFF"/>
+    <path d="M 22 12 L 40 12 C 48 12 52 16 52 24 C 52 32 48 36 40 36 L 22 36 Z" fill="#FFFFFF"/>
+    <path d="M 24 20 L 39 20 C 42 20 44 22 44 24 C 44 26 42 28 39 28 L 24 28 Z" fill="url(#ps-neon)"/>
+    <circle cx="46" cy="46" r="6" fill="url(#ps-em)" stroke="#FFF" stroke-width="1.5"/>
+  </g>
+
+  <text x="106" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">PazarYeri <tspan fill="#38BDF8">Analytics</tspan></text>
+  <text x="106" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#94A3B8" letter-spacing="0.5">SATICI İSTİHBARAT &amp; FİNANS MOTORU</text>
+
+  <!-- Ana Başlık & Vurgu -->
+  <text x="30" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC" letter-spacing="-0.3">E-Ticarette Veriye Dayalı Güç</text>
+  <text x="30" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#CBD5E1">Trendyol • Hepsiburada • Amazon TR • N11</text>
+
+  <!-- Özellik Rozetleri -->
+  <g transform="translate(30, 195)">
+    <!-- Rozet 1 -->
+    <rect x="0" y="0" width="118" height="28" rx="6" fill="#1E293B" stroke="rgba(255,255,255,0.1)"/>
+    <text x="59" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">📊 Kusur Analitiği</text>
+
+    <!-- Rozet 2 -->
+    <rect x="126" y="0" width="118" height="28" rx="6" fill="#1E293B" stroke="rgba(255,255,255,0.1)"/>
+    <text x="185" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#34D399" text-anchor="middle">💰 Kâr &amp; PPC ROAS</text>
+
+    <!-- Rozet 3 -->
+    <rect x="252" y="0" width="128" height="28" rx="6" fill="#1E293B" stroke="rgba(255,255,255,0.1)"/>
+    <text x="316" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#FBBF24" text-anchor="middle">🎯 BuyBox &amp; Fiyat</text>
+  </g>
+
+  <!-- Alt Bilgi: BYOK 0 Sunucu Güvencesi -->
+  <g transform="translate(30, 245)">
+    <circle cx="5" cy="5" r="4" fill="#10B981"/>
+    <text x="16" y="9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8">Doğrudan Gemini BYOK Mimarisi • %100 Gizlilik</text>
+  </g>
+</svg>

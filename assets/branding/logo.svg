@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="m-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="m-pa-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="m-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="m-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" rx="40" fill="url(#m-bg)"/>
+  <rect x="1" y="1" width="398" height="398" rx="39" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+
+  <!-- Merkez Logo İkonu -->
+  <g transform="translate(120, 60)">
+    <rect x="0" y="0" width="160" height="160" rx="38" fill="url(#m-pa-grad)" filter="url(#m-glow)"/>
+    <rect x="0" y="0" width="160" height="160" rx="38" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+    
+    <rect x="36" y="32" width="24" height="96" rx="6" fill="#FFFFFF"/>
+    <path d="M 54 32 L 95 32 C 114 32 126 43 126 62 C 126 81 114 92 95 92 L 54 92 Z" fill="#FFFFFF"/>
+    <path d="M 60 50 L 92 50 C 101 50 106 55 106 62 C 106 69 101 74 92 74 L 60 74 Z" fill="url(#m-pa-grad)"/>
+    
+    <circle cx="112" cy="114" r="16" fill="url(#m-emerald)" stroke="#FFFFFF" stroke-width="3.5"/>
+    <path d="M 107 114 L 117 114 M 112 109 L 112 119" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Marka İsmi ve Sloganı -->
+  <text x="200" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">PazarYeri <tspan fill="#38BDF8">Analytics</tspan></text>
+  <text x="200" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="600" fill="#94A3B8" text-anchor="middle" letter-spacing="1">E-TİCARET İSTİHBARATINDA VERİYE DAYALI GÜÇ</text>
+</svg>
